@@ -187,7 +187,7 @@ flowchart TD
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/UzairKhan313/Payload-Next.js-PostgreSQL-Site.git
+git clone https://github.com/UzairKhan313/task-nextjs-with-payload-cmd.git
 cd Payload-Next.js-PostgreSQL-Site
 
 # 2. Install dependencies

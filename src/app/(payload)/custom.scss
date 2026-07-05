@@ -1,0 +1,73 @@
+// Re-themes Payload's admin UI to match the site's indigo brand color.
+// Overrides the documented CSS custom properties Payload's own styles
+// consume (--color-success-*), so buttons, links, active nav items, and
+// focus rings pick up the new palette without touching any component code.
+:root {
+  --color-success-50: rgb(238, 242, 255);
+  --color-success-100: rgb(224, 231, 255);
+  --color-success-150: rgb(212, 221, 255);
+  --color-success-200: rgb(199, 210, 254);
+  --color-success-250: rgb(182, 195, 253);
+  --color-success-300: rgb(165, 180, 252);
+  --color-success-350: rgb(147, 160, 250);
+  --color-success-400: rgb(129, 140, 248);
+  --color-success-450: rgb(114, 121, 245);
+  --color-success-500: rgb(99, 102, 241);
+  --color-success-550: rgb(89, 86, 235);
+  --color-success-600: rgb(79, 70, 229);
+  --color-success-650: rgb(73, 63, 216);
+  --color-success-700: rgb(67, 56, 202);
+  --color-success-750: rgb(61, 52, 183);
+  --color-success-800: rgb(55, 48, 163);
+  --color-success-850: rgb(52, 47, 146);
+  --color-success-900: rgb(49, 46, 129);
+  --color-success-950: rgb(30, 27, 75);
+}
+
+// Sidebar polish: the default nav is unstyled links with a thin active-state
+// bar. This gives it a distinct panel background, section labels that read
+// as proper headings, and rounded "pill" links with a branded active state —
+// all via Payload's real nav classes (.nav, .nav__link, .nav-group), no
+// component code touched.
+.nav {
+  background: var(--theme-elevation-50);
+}
+
+.nav__label,
+.nav-group__toggle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-group {
+  margin-bottom: 20px;
+}
+
+.nav__link {
+  border-radius: 6px;
+  padding-left: 10px;
+  padding-block: 7px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.nav__link:hover {
+  background: var(--theme-elevation-100);
+  text-decoration: none;
+}
+
+.nav__link.active {
+  background: var(--color-success-100);
+  color: var(--color-success-700);
+  padding-left: 10px;
+}
+
+// Replaces the default thin left bar (which assumed zero left padding)
+// with a background+color highlight, which reads better as a "current page"
+// state now that links have their own padding and rounded corners.
+.nav__link-indicator {
+  display: none;
+}
